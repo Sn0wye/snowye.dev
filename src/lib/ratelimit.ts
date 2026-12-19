@@ -7,6 +7,21 @@ interface CacheEntry {
 
 const cache = new Map<string, CacheEntry>();
 
+const SWEEP_INTERVAL_MS = 60_000;
+let lastSweep = 0;
+
+/**
+ * Drops expired keys, at most once per interval. Without this every distinct
+ * client IP stays in memory for the life of the instance.
+ */
+function sweepExpired(now: number) {
+  if (now - lastSweep < SWEEP_INTERVAL_MS) return;
+  lastSweep = now;
+  for (const [key, entry] of cache) {
+    if (entry.expiresAt <= now) cache.delete(key);
+  }
+}
+
 interface RateLimitOptions {
   limit?: number;
   windowMs?: number;
@@ -27,6 +42,7 @@ async function checkRateLimit(
 ): Promise<RateLimitResult> {
   const key = `rate-limit:${identifier}`;
   const now = Date.now();
+  sweepExpired(now);
 
   const entry = cache.get(key);
   const requests = entry && entry.expiresAt > now ? entry.requests : [];
