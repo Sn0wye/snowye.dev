@@ -23,6 +23,7 @@ ${resume.basics.summary}
 - [Full CV in Portuguese (HTML)](https://snowye.dev/pt/cv).
 - [About](https://snowye.dev/about): biography and background.
 - [Projects](https://snowye.dev/projects): side projects and open source.
+- [Craft](https://snowye.dev/craft): case studies, screens and motion from shipped projects.
 
 ## MCP server
 

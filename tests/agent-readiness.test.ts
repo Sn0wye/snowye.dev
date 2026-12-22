@@ -193,6 +193,7 @@ describe('human and agent representations', () => {
     const response = await fetch(`${baseUrl}/llms.txt`);
     const body = await response.text();
     expect(response.status).toBe(200);
+    expect(body).toContain('https://snowye.dev/craft');
     expect(body).toContain('### When to use MCP');
     expect(body).toContain('### Calling guidance');
     expect(body).toContain('search_resume');

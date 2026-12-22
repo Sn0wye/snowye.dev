@@ -39,7 +39,7 @@ export const home = {
     },
     {
       title: 'Conheça meu trabalho',
-      body: 'A página de projetos reúne trabalhos selecionados de código aberto e produtos, enquanto o currículo apresenta em detalhes minha trajetória profissional, competências e resultados. A página sobre traz mais contexto pessoal, e a página de contato explica as melhores formas de iniciar uma conversa sobre arquitetura de backend, sistemas distribuídos, ferramentas para desenvolvedores ou uma possível colaboração.'
+      body: 'A página de projetos reúne trabalhos selecionados de código aberto e produtos, e a página Craft mostra de perto as telas e animações dos projetos que lancei. O currículo apresenta em detalhes minha trajetória profissional, competências e resultados. A página sobre traz mais contexto pessoal, e a página de contato explica as melhores formas de iniciar uma conversa sobre arquitetura de backend, sistemas distribuídos, ferramentas para desenvolvedores ou uma possível colaboração.'
     }
   ]
 };
