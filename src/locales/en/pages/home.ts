@@ -39,7 +39,7 @@ export const home = {
     },
     {
       title: 'Explore my work',
-      body: 'The projects page covers selected open-source and product work, while the CV provides a detailed professional history, skills, and outcomes. The about page adds personal context, and the contact page explains the best ways to start a conversation about backend architecture, distributed systems, developer tooling, or a potential collaboration.'
+      body: 'The projects page covers selected open-source and product work, and the Craft page takes a close look at the screens and motion of projects I shipped. The CV provides a detailed professional history, skills, and outcomes. The about page adds personal context, and the contact page explains the best ways to start a conversation about backend architecture, distributed systems, developer tooling, or a potential collaboration.'
     }
   ]
 };
