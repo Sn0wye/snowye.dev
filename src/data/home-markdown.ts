@@ -10,6 +10,7 @@ export const renderHomeMarkdown = (locale: AppLocale): string => {
       ? [
           ['Sobre', `${prefix}/about`],
           ['Projetos', `${prefix}/projects`],
+          ['Craft', `${prefix}/craft`],
           ['Currículo', `${prefix}/cv`],
           ['Contato', `${prefix}/contact`],
           ['Privacidade', `${prefix}/privacy`]
@@ -17,6 +18,7 @@ export const renderHomeMarkdown = (locale: AppLocale): string => {
       : [
           ['About', '/about'],
           ['Projects', '/projects'],
+          ['Craft', '/craft'],
           ['CV', '/cv'],
           ['Contact', '/contact'],
           ['Privacy', '/privacy']

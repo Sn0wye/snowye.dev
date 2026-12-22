@@ -68,6 +68,7 @@ const PAGE_PATHS = new Set([
   '',
   '/about',
   '/contact',
+  '/craft',
   '/cv',
   '/mcp',
   '/privacy',
@@ -81,7 +82,11 @@ const isKnownPage = (pathname: string) => {
     /^\/(?:en|pt)(?=\/|$)/,
     ''
   );
-  return PAGE_PATHS.has(withoutLocale === '/' ? '' : withoutLocale);
+  return (
+    PAGE_PATHS.has(withoutLocale === '/' ? '' : withoutLocale) ||
+    // A craft moment has its own URL; the route 404s the unknown ones.
+    withoutLocale.startsWith('/craft/')
+  );
 };
 
 const prefersMarkdown = (ranges: MediaRange[]) => {
