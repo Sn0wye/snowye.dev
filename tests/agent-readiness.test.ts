@@ -90,6 +90,35 @@ describe('human and agent representations', () => {
     expect(unsupported.headers.get('vary')?.toLowerCase()).toContain('accept');
   });
 
+  test('links every page from the homepage in both representations', async () => {
+    const paths = ['/about', '/projects', '/craft', '/cv', '/contact'];
+    for (const prefix of ['', '/pt']) {
+      const html = await (await fetch(`${baseUrl}${prefix || '/'}`)).text();
+      const markdown = await (
+        await fetch(`${baseUrl}${prefix || '/'}`, {
+          headers: { accept: 'text/markdown' }
+        })
+      ).text();
+      for (const path of paths) {
+        expect(html).toContain(`href="${prefix}${path}"`);
+        expect(markdown).toContain(`(https://snowye.dev${prefix}${path})`);
+      }
+    }
+  });
+
+  test('serves craft pages to clients that prefer Markdown', async () => {
+    for (const [path, status] of [
+      ['/craft', 200],
+      ['/pt/craft', 200],
+      ['/craft/missing-moment', 404]
+    ] as const) {
+      const response = await fetch(`${baseUrl}${path}`, {
+        headers: { accept: 'text/markdown' }
+      });
+      expect(response.status).toBe(status);
+    }
+  });
+
   test('returns recoverable HTML and Markdown 404 responses', async () => {
     const htmlResponse = await fetch(`${baseUrl}/missing-page`, {
       headers: { accept: 'text/html' }

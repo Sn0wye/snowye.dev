@@ -21,8 +21,9 @@ import {
   syllablesOf,
   usePronunciation
 } from '@/components/shell/use-pronunciation';
+import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
-import { spring } from '@/lib/motion';
+import { directionTo, spring } from '@/lib/motion';
 
 type IdentityColumnProps = {
   name: string;
@@ -31,6 +32,10 @@ type IdentityColumnProps = {
   city: string;
   openSignal: string | null;
   pronunciation: { label: string; spell: string; ipa: string };
+  pages: {
+    label: string;
+    links: readonly { label: string; href: string }[];
+  };
   sections: { id: string; label: string }[];
   copy: {
     localTime: string;
@@ -39,8 +44,8 @@ type IdentityColumnProps = {
 };
 
 /**
- * The pinned left half of the Identity Page: who he is, where the page is,
- * and how to reach him. Stays put while the right column scrolls.
+ * The pinned left half of the Identity Page: who he is, the other pages,
+ * where this one is, and how to reach him. Stays put while the right column scrolls.
  */
 export function IdentityColumn({
   name,
@@ -49,6 +54,7 @@ export function IdentityColumn({
   city,
   openSignal,
   pronunciation,
+  pages,
   sections,
   copy
 }: IdentityColumnProps) {
@@ -145,7 +151,23 @@ export function IdentityColumn({
           </p>
         </div>
 
-        <nav aria-label="Sections" className="mt-16 hidden lg:block">
+        <nav aria-label={pages.label} className="mt-8">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 sm:gap-x-5 sm:text-[1.0625rem]">
+            {pages.links.map(page => (
+              <li key={page.href}>
+                <Link
+                  href={page.href}
+                  transitionTypes={directionTo('/', page.href)}
+                  className="inline-block py-1 text-primary underline decoration-white/25 underline-offset-[6px] transition-colors hover:decoration-white/70"
+                >
+                  {page.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Sections" className="mt-10 hidden lg:block">
           <ul className="space-y-2">
             {sections.map(section => {
               const isActive = active === section.id;

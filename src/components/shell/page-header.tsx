@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { getT } from '@/i18n/server-t';
 import { cn } from '@/lib/cn';
 import { directionTo } from '@/lib/motion';
+import { getPages } from '@/lib/pages';
 
 import { LocaleToggle } from './locale-toggle';
 import { ShortcutButton } from './shortcut-button';
@@ -11,14 +12,7 @@ import { ShortcutButton } from './shortcut-button';
 /** Top bar for redesigned inner pages. `current` is the page's own path. */
 export async function PageHeader({ current }: { current: string }) {
   const t = await getT();
-  const pages = [
-    { label: t.common.navbar.about, href: '/about' },
-    { label: t.common.navbar.projects, href: '/projects' },
-    { label: t.common.navbar.craft, href: '/craft' },
-    { label: 'CV', href: '/cv' },
-    { label: t.common.navbar.mcp, href: '/mcp' },
-    { label: t.common.navbar.contact, href: '/contact' }
-  ];
+  const pages = getPages(t);
 
   return (
     // Anchored during page transitions: the content moves, the header does

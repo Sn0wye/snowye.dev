@@ -15,6 +15,7 @@ import { Link } from '@/i18n/navigation';
 import { type AppLocale, routing } from '@/i18n/routing';
 import { getT } from '@/i18n/server-t';
 import { directionTo } from '@/lib/motion';
+import { getPages } from '@/lib/pages';
 
 import { IdentityColumn } from './identity-column';
 import { WorkAndStack } from './work-and-stack';
@@ -71,17 +72,10 @@ export default async function Home({ params }: PageProps) {
     { id: 'intro', label: home.nav.intro },
     { id: 'work', label: home.nav.work },
     { id: 'stack', label: home.nav.stack },
-    { id: 'approach', label: home.nav.approach },
-    { id: 'pages', label: home.nav.pages }
+    { id: 'approach', label: home.nav.approach }
   ];
 
-  const pages = [
-    { label: t.common.navbar.about, href: '/about' },
-    { label: t.common.navbar.projects, href: '/projects' },
-    { label: 'CV', href: '/cv' },
-    { label: t.common.navbar.mcp, href: '/mcp' },
-    { label: t.common.navbar.contact, href: '/contact' }
-  ] as const;
+  const pages = getPages(t);
 
   return (
     <div className="min-h-svh w-full flex-1 text-[15px] leading-[1.7]">
@@ -100,6 +94,7 @@ export default async function Home({ params }: PageProps) {
           city={resume.basics.location.city}
           openSignal={isOpenToWork(resume) ? home.openSignal : null}
           pronunciation={t.pages.about.pronunciation}
+          pages={{ label: home.nav.pages, links: pages }}
           sections={sections}
           copy={{ localTime: home.localTime, timeDiff: home.timeDiff }}
         />
@@ -156,10 +151,10 @@ export default async function Home({ params }: PageProps) {
             </details>
           </section>
 
-          <section id="pages" className="scroll-mt-24">
-            <h2 className="mb-4 text-[13px] text-primary lg:sr-only">
-              {home.nav.pages}
-            </h2>
+          {/* On wide screens the pinned column keeps these links in view;
+              on narrow ones it scrolls away, so they return at the end. */}
+          <section id="pages" className="scroll-mt-24 lg:hidden">
+            <h2 className="mb-4 text-[13px] text-primary">{home.nav.pages}</h2>
             <ul className="-mx-4">
               {pages.map(page => (
                 <li key={page.href}>
