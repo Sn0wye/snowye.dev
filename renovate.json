@@ -1,5 +1,10 @@
 {
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "group:allNonMajor"
+  ],
+  "schedule": ["* * * * 1"],
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
@@ -10,6 +15,12 @@
       "matchDepTypes": ["devDependencies"],
       "automerge": true,
       "automergeType": "branch"
+    },
+    {
+      "description": "Majors wait for a manual merge, so only refresh their PRs on schedule. Automerged branches keep the default, otherwise they could not merge outside the window.",
+      "matchDepTypes": ["dependencies"],
+      "matchUpdateTypes": ["major"],
+      "updateNotScheduled": false
     }
   ],
   "platformAutomerge": true
