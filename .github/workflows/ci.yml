@@ -18,6 +18,7 @@ permissions:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repo
@@ -40,16 +41,33 @@ jobs:
       - name: Audit
         run: bun audit --audit-level=high
 
+      - name: Restore Next.js build cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-
+
       - name: Build
         run: bun run build
 
       - name: Agent readiness integration tests
         run: bun test tests
 
+      # PRs can read main's cache but not each other's, so saving there only
+      # costs time.
+      - name: Save Next.js build cache
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ github.sha }}
+
   # bun lint is only in canary builds so far. Fold this step into the ci job
   # once a stable release ships it.
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repo
